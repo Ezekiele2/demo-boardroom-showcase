@@ -1,4 +1,4 @@
-"""Run all four fake devices: python -m emulator --host 0.0.0.0 [--speed 5] [--verbose]"""
+"""Run all the fake devices: python -m emulator --host 0.0.0.0 [--speed 5] [--verbose]"""
 
 import argparse
 import asyncio
@@ -9,8 +9,9 @@ from .display import Display
 from .dsp import Dsp
 from .matrix import Matrix
 from .projector import Projector
+from .shades import Shades
 
-DEFAULT_PORTS = {"matrix": 23001, "display": 23002, "projector": 4352, "dsp": 1710}
+DEFAULT_PORTS = {"matrix": 23001, "display": 23002, "projector": 4352, "dsp": 1710, "shades": 23003}
 
 
 def build_devices(speed: float = 1.0) -> dict[str, LineServer]:
@@ -20,6 +21,7 @@ def build_devices(speed: float = 1.0) -> dict[str, LineServer]:
         "display": Display(),
         "projector": Projector(Clock(), warm_s=10 / speed, cool_s=20 / speed),
         "dsp": Dsp(),
+        "shades": Shades(),
     }
 
 

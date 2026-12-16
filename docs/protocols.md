@@ -8,6 +8,7 @@ The four controlled devices and the exact commands the NetLinx modules send. The
 | 85" display | RS-232, 9600 8N1 | TCP 23002 | ASCII, ends with CR |
 | Projector | TCP 4352 | TCP 4352 | PJLink class 1, ends with CR |
 | DSP | TCP 1710 | TCP 1710 | JSON-RPC 2.0, ends with NUL (0x00) |
+| Shade controller (MUSE version) | TCP 23003 | TCP 23003 | ASCII, ends with CR |
 
 ## Matrix (Extron SIS-style)
 
@@ -60,6 +61,16 @@ Controls: `ProgramGain` (dB, -100 to 10, clamped), `ProgramMute` (0/1), `MicMute
 ```
 
 Errors: unknown control `{"code":8}`, unknown method `{"code":-32601}`, bad JSON `{"code":-32700}` with `"id":null`.
+
+## Shade controller (MUSE version only; protocol invented for this demo)
+
+TCP 23003, ASCII, ends with CR. The MU-2300 has only 4 relays, so the MUSE version drives the blinds through this controller instead of relays 6-8.
+
+| Send | Reply |
+|---|---|
+| `SHADE UP` / `SHADE DOWN` / `SHADE STOP` | `SHADE=UP` / `SHADE=DOWN` / `SHADE=STOP` |
+| `SHADE?` | current state (`SHADE=STOP` at start) |
+| anything else | `ERR` |
 
 ## Relays
 
