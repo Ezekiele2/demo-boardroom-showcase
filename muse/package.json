@@ -3,6 +3,7 @@
   "private": true,
   "description": "Node-RED flow for the Demo Boardroom on an AMX MUSE controller",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node build-flow.js"
   }
 }

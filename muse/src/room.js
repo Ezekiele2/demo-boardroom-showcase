@@ -50,7 +50,7 @@ function createRoom() {
 }
 
 function step(input, event) {
-  const s = structuredClone(input);
+  const s = JSON.parse(JSON.stringify(input)); // structuredClone is not in the Node-RED sandbox
   const actions = [];
   const send = (to, command) => actions.push({ to, command });
   const text = (address, value) => actions.push({ to: "panel", kind: "text", address, text: value });
