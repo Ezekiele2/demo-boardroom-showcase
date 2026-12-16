@@ -23,7 +23,7 @@ class Dsp(LineServer):
             body["error"] = error
         else:
             body["result"] = result
-        return json.dumps(body)
+        return json.dumps(body, separators=(",", ":"))  # compact, as a Core sends it
 
     def _set(self, name, value):
         if name == "ProgramGain":

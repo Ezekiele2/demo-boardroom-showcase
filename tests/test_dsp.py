@@ -91,3 +91,10 @@ def test_split_message_over_tcp():
 
     data = asyncio.run(run())
     assert json.loads(data[:-1]) == {"jsonrpc": "2.0", "id": 2, "result": True}
+
+
+def test_replies_are_compact_json_like_a_real_core():
+    """QRC_Comm.axs looks for '"Name":"<control>","Value":' with no spaces, as a Core sends it."""
+    reply = Dsp().handle(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Control.Get", "params": ["ProgramGain"]}))
+    assert '"Name":"ProgramGain","Value":-20' in reply
+    assert ": " not in reply and ", " not in reply
