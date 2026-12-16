@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <title>Demo Boardroom system diagram</title>
+  <desc>An NX-3200 controller drives a touch panel, an HDMI matrix and display over RS-232, a projector and DSP over IP, and lighting, screen and blinds through relays.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #333; stroke-width: 1.5; rx: 8; }
+      .ctl { fill: #802528; stroke: #5a1a1c; }
+      .src { fill: #f4f4f4; }
+      .head { font-weight: 600; }
+      .small { font-size: 12px; fill: #555; }
+      .line { stroke: #555; stroke-width: 1.5; fill: none; }
+      .hdmi { stroke: #2b6cb0; stroke-width: 2; fill: none; }
+      .ip { stroke: #555; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="880" height="520" fill="#fafafa"/>
+  <text x="440" y="32" text-anchor="middle" font-size="18" class="head">Demo Boardroom (12 seats, fictional)</text>
+
+  <!-- Sources -->
+  <g>
+    <rect class="box src" x="30" y="70" width="150" height="36"/><text x="105" y="93" text-anchor="middle">1 Room PC</text>
+    <rect class="box src" x="30" y="116" width="150" height="36"/><text x="105" y="139" text-anchor="middle">2 Table HDMI 1</text>
+    <rect class="box src" x="30" y="162" width="150" height="36"/><text x="105" y="185" text-anchor="middle">3 Table HDMI 2</text>
+    <rect class="box src" x="30" y="208" width="150" height="36"/><text x="105" y="231" text-anchor="middle">4 Wireless presenter</text>
+    <rect class="box src" x="30" y="254" width="150" height="36"/><text x="105" y="277" text-anchor="middle">5 Video-call codec</text>
+  </g>
+
+  <!-- Matrix -->
+  <rect class="box" x="260" y="120" width="150" height="120"/>
+  <text x="335" y="170" text-anchor="middle" class="head">HDMI matrix</text>
+  <text x="335" y="190" text-anchor="middle" class="small">5 in × 2 out</text>
+  <path class="hdmi" d="M180,88 L260,150" marker-end="url(#arrow)"/>
+  <path class="hdmi" d="M180,134 L260,165" marker-end="url(#arrow)"/>
+  <path class="hdmi" d="M180,180 L260,180" marker-end="url(#arrow)"/>
+  <path class="hdmi" d="M180,226 L260,195" marker-end="url(#arrow)"/>
+  <path class="hdmi" d="M180,272 L260,210" marker-end="url(#arrow)"/>
+
+  <!-- Outputs -->
+  <rect class="box" x="490" y="80" width="160" height="50"/>
+  <text x="570" y="103" text-anchor="middle" class="head">85" display</text>
+  <text x="570" y="120" text-anchor="middle" class="small">output 1</text>
+  <rect class="box" x="490" y="220" width="160" height="50"/>
+  <text x="570" y="243" text-anchor="middle" class="head">Projector</text>
+  <text x="570" y="260" text-anchor="middle" class="small">output 2 · PJLink</text>
+  <path class="hdmi" d="M410,160 L490,110" marker-end="url(#arrow)"/>
+  <path class="hdmi" d="M410,200 L490,240" marker-end="url(#arrow)"/>
+
+  <!-- DSP -->
+  <rect class="box" x="700" y="150" width="150" height="60"/>
+  <text x="775" y="176" text-anchor="middle" class="head">DSP</text>
+  <text x="775" y="194" text-anchor="middle" class="small">ceiling mics · speakers</text>
+
+  <!-- Controller -->
+  <rect class="box ctl" x="300" y="370" width="200" height="70"/>
+  <text x="400" y="400" text-anchor="middle" class="head" fill="#fff">NX-3200 controller</text>
+  <text x="400" y="420" text-anchor="middle" font-size="12" fill="#f3dcdc">DemoBoardroom.axs + 4 modules</text>
+
+  <!-- Panel -->
+  <rect class="box" x="40" y="380" width="160" height="50"/>
+  <text x="120" y="403" text-anchor="middle" class="head">10" touch panel</text>
+  <text x="120" y="420" text-anchor="middle" class="small">10001:1</text>
+  <path class="ip" d="M200,405 L300,405" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- Control lines -->
+  <path class="line" d="M350,370 L335,240" marker-end="url(#arrow)"/>
+  <text x="300" y="300" class="small">RS-232 port 1</text>
+  <path class="line" d="M500,382 H675 V105 H650" marker-end="url(#arrow)"/>
+  <text x="682" y="262" class="small">RS-232 port 2</text>
+  <path class="ip" d="M460,370 L560,270" marker-end="url(#arrow)"/>
+  <text x="520" y="330" class="small">IP :4352</text>
+  <path class="ip" d="M500,420 H775 V210" marker-end="url(#arrow)"/>
+  <text x="782" y="330" class="small">IP :1710</text>
+
+  <!-- Relays -->
+  <rect class="box" x="540" y="452" width="320" height="56"/>
+  <text x="700" y="476" text-anchor="middle" class="head">Relays (port 21)</text>
+  <text x="700" y="495" text-anchor="middle" class="small">3 lighting scenes · screen up/down · blinds up/down/stop</text>
+  <path class="line" d="M450,440 L540,478" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <g transform="translate(40,470)">
+    <path class="hdmi" d="M0,0 L30,0"/><text x="38" y="5" class="small">HDMI</text>
+    <path class="line" d="M100,0 L130,0"/><text x="138" y="5" class="small">serial / relay</text>
+    <path class="ip" d="M240,0 L270,0"/><text x="278" y="5" class="small">network</text>
+  </g>
+</svg>
