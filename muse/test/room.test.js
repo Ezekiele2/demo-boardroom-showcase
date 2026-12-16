@@ -93,7 +93,7 @@ test("volume clamps", () => {
 
 test("volume ramps while held", () => {
   let { state, actions } = run([device("dsp", { type: "controls", values: { ProgramGain: -20 } }), press(31), { type: "ramp" }, { type: "ramp" }]);
-  assert.equal(sent(actions, "dsp").filter((c) => c.includes("ProgramGain")).length, 3);
+  assert.equal(sent(actions, "dsp").filter((c) => c.includes("Control.Set") && c.includes("ProgramGain")).length, 3);
   ({ actions } = run([release(31), { type: "ramp" }], state));
   assert.deepEqual(sent(actions, "dsp"), []);
 });
@@ -144,4 +144,17 @@ test("offline", () => {
   assert.equal(offline.text, "Offline: Matrix");
   const fb = actions.filter((a) => a.kind === "channel" && a.channel === 101).pop();
   assert.equal(fb.on, false);
+});
+
+test("dsp changes are read back at once", () => {
+  for (const channel of [31, 33, 34]) {
+    const { actions } = run([device("dsp", { type: "controls", values: { ProgramGain: -20 } }), press(channel)]);
+    const dsp = sent(actions, "dsp");
+    assert.ok(dsp.at(-1).includes('"method":"Control.Get"'), `button ${channel}: ${dsp}`);
+  }
+});
+
+test("projector state is read back after OK", () => {
+  const { actions } = run([press(1), device("projector", { type: "ok" })]);
+  assert.deepEqual(sent(actions, "projector"), ["%1POWR 1", "%1POWR ?"]);
 });

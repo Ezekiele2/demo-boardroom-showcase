@@ -58,7 +58,12 @@ function step(input, event) {
   const popup = (name, show) => actions.push({ to: "panel", kind: "popup", name, show });
   const pulse = (relay) => actions.push({ to: "relay", relay, kind: "pulse", ms: 1000 });
   const screen = (down) => actions.push({ to: "relay", relay: RELAY_SCREEN, kind: "set", closed: down });
-  const dspSet = (name, value) => send("dsp", qrc.set(++s.rpcId, name, value));
+  const DSP_CONTROLS = ["ProgramGain", "ProgramMute", "MicMute"];
+  // Read the controls back straight away so feedback doesn't wait for the 10 s poll.
+  const dspSet = (name, value) => {
+    send("dsp", qrc.set(++s.rpcId, name, value));
+    send("dsp", qrc.get(++s.rpcId, DSP_CONTROLS));
+  };
 
   const modeFeedback = () => {
     channel(BTN.MODE_PRESENT, s.mode === "present");
@@ -190,6 +195,7 @@ function step(input, event) {
 
   const onDevice = (name, ev) => {
     s.lastSeen[name] = s.now ?? 0;
+    if (name === "projector" && ev && ev.type === "ok") return send("projector", pjlink.queryPower());
     if (!ev || ev.type === "alive" || ev.type === "ok") return;
     if (name === "matrix" && ev.type === "route") {
       s.routes[ev.output] = ev.input;
