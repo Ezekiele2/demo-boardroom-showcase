@@ -76,3 +76,16 @@ Channel feedback always reflects what the device reports, not the last button pr
 | 6 | Blinds up |
 | 7 | Blinds down |
 | 8 | Blinds stop |
+
+## Relays (MU-2300, MUSE version)
+
+The MUSE controller has 4 relays, so the blinds move to a shade controller (buttons 51-53 send `SHADE UP/DOWN/STOP`, see [protocols.md](protocols.md)).
+
+| Relay | Use |
+|---|---|
+| 1 | Lighting scene 1 (Full), 1 s pulse |
+| 2 | Lighting scene 2 (Presentation), 1 s pulse |
+| 3 | Lighting scene 3 (Video call), 1 s pulse |
+| 4 | Screen, held: closed = down, open = up |
+
+Relay test buttons 115-118 do nothing on the MUSE version.

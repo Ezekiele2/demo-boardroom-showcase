@@ -1,6 +1,6 @@
 # Demo Boardroom: AMX NetLinx control program
 
-A complete AMX NetLinx program for a fictional 12-seat boardroom, with a Python emulator of every device so the code can be exercised without the hardware.
+A complete AMX NetLinx program for a fictional 12-seat boardroom, a Node-RED version of the same room for AMX MUSE, and a Python emulator of every device so the code can be exercised without the hardware.
 
 ## Why this repo exists
 
@@ -48,6 +48,7 @@ netlinx/
 emulator/                  Python fake devices (stdlib only)
 tests/                     emulator tests + checks on the NetLinx source
 docs/                      protocols, panel map, system diagram
+muse/                      the same room as a Node-RED flow for AMX MUSE (see muse/README.md)
 ```
 
 ## Panel
@@ -75,8 +76,15 @@ python -m pytest -q
 
 The tests cover the emulator and check that the panel map document and `PanelMap.axi` agree. They also run static checks on the NetLinx source (balanced brackets, local variable placement, module names). They are not a substitute for the NetLinx compiler.
 
+The MUSE version has its own tests (Node.js 22, no packages):
+
+```
+cd muse
+node --test
+```
+
 ## Status
 
 - Compiled in NetLinx Studio: **pending**
 - Run on a controller: **pending**
-- Stage 2: a MUSE version of the same room is planned.
+- MUSE version: a Node-RED flow in [`muse/`](muse/README.md). Tests pass; not yet imported into Node-RED or run on a MU-2300.
