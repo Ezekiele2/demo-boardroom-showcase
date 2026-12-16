@@ -21,7 +21,7 @@ def code_only(text: str) -> str:
 
 
 def test_sources_found():
-    assert len(SOURCES) >= 6
+    assert len(SOURCES) >= 7
     assert len(MODULES) == 4
 
 
