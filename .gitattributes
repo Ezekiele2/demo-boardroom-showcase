@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.axs text eol=crlf
+*.axi text eol=crlf
