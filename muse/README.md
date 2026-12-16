@@ -62,5 +62,6 @@ Node.js 22, no npm packages needed.
 ## Status
 
 - Unit and flow tests: passing (`node --test`)
-- Imported into Node-RED: **pending**
+- Imported into Node-RED: **yes**: Node-RED 4.1.18 on a PC, against the emulator. A full session (Presentation, routing, volume ramp, mic mute, blinds, System off with cool-down) produced the expected device commands and panel/relay messages.
+- Run with the MUSE panel and relay nodes attached: **pending**
 - Run on a MU-2300: **pending**

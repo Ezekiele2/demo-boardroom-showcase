@@ -99,3 +99,7 @@ test("tick drives the room clock", () => {
   const outs = runFunctionNode(byName("room"), { topic: "tick", payload: Date.now() }, store);
   assert.ok(outs[5].some((m) => m.payload.kind === "text" && m.payload.address === 4));
 });
+
+test("link nodes show their names in the editor", () => {
+  for (const node of flow.filter((n) => n.type.startsWith("link"))) assert.equal(node.l, true, node.name);
+});

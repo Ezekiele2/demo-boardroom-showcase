@@ -155,9 +155,9 @@ function buildFlow(host = "192.168.50.10") {
   nodes.push(inject("poll", "poll devices (10 s)", "poll", 10, [[id("poll.fn")]], 400, 520));
   nodes.push(functionNode("poll.fn", "poll", bundle(["devices"]) + POLL_GLUE(DEVICES), DEVICES.length, DEVICES.map((d) => [id(`${d.name}.tx`)]), 700, 520));
 
-  nodes.push({ id: id("panel.in"), type: "link in", z: TAB, name: "MUSE panel in", links: [], x: 400, y: 340, wires: [[roomId]] });
-  nodes.push({ id: id("panel.out"), type: "link out", z: TAB, name: "MUSE panel out", mode: "link", links: [], x: 1000, y: 560 });
-  nodes.push({ id: id("relays.out"), type: "link out", z: TAB, name: "MUSE relays", mode: "link", links: [], x: 1000, y: 620 });
+  nodes.push({ id: id("panel.in"), type: "link in", z: TAB, name: "MUSE panel in", l: true, links: [], x: 400, y: 340, wires: [[roomId]] });
+  nodes.push({ id: id("panel.out"), type: "link out", z: TAB, name: "MUSE panel out", l: true, mode: "link", links: [], x: 1000, y: 560 });
+  nodes.push({ id: id("relays.out"), type: "link out", z: TAB, name: "MUSE relays", l: true, mode: "link", links: [], x: 1000, y: 620 });
   nodes.push({
     id: id("debug"), type: "debug", z: TAB, name: "room actions", active: false, tosidebar: true, console: false, tostatus: false,
     complete: "payload", targetType: "msg", statusVal: "", statusType: "auto", x: 1010, y: 680, wires: [],

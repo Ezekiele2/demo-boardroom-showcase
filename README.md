@@ -87,4 +87,4 @@ node --test
 
 - Compiled in NetLinx Studio: **pending**
 - Run on a controller: **pending**
-- MUSE version: a Node-RED flow in [`muse/`](muse/README.md). Tests pass; not yet imported into Node-RED or run on a MU-2300.
+- MUSE version: a Node-RED flow in [`muse/`](muse/README.md). Tests pass and it runs in Node-RED 4.1 against the emulator; not yet run on a MU-2300.
